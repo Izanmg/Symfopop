@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inici - SymfoPop{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <h1 class="h3 mb-3">Benvingut a SymfoPop</h1>
+        <p class="text-muted mb-4">Redirigint al catàleg de productes...</p>
+        <a href="{{ path('app_product_index') }}" class="btn btn-primary">Anar al catàleg</a>
+    </div>
+{% endblock %}

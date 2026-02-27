@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}" onsubmit="return confirm('Segur que vols esborrar aquest producte?');" class="d-inline">
+    <input type="hidden" name="_method" value="DELETE">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+    <button class="{{ button_class|default('btn btn-danger') }}">{{ button_label|default('Esborrar') }}</button>
+</form>

@@ -1,0 +1,14 @@
+﻿{% extends 'base.html.twig' %}
+
+{% block title %}Editar producte - SymfoPop{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Editar producte</h1>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {{ include('product/_form.html.twig', { form: form, button_label: 'Guardar canvis', cancel_url: path('app_product_show', {'id': product.id}) }) }}
+            <hr>
+            {{ include('product/_delete_form.html.twig', { product: product }) }}
+        </div>
+    </div>
+{% endblock %}

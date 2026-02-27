@@ -1,0 +1,12 @@
+﻿{% extends 'base.html.twig' %}
+
+{% block title %}Nou producte - SymfoPop{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Publicar nou producte</h1>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {{ include('product/_form.html.twig', { form: form, button_label: 'Crear producte', cancel_route: 'app_product_index' }) }}
+        </div>
+    </div>
+{% endblock %}

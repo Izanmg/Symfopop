@@ -1,0 +1,29 @@
+﻿{% extends 'base.html.twig' %}
+
+{% block title %}Registre - SymfoPop{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h4 mb-4 text-center">Crear compte</h1>
+
+                    {{ form_start(registrationForm) }}
+                        {{ form_row(registrationForm.name) }}
+                        {{ form_row(registrationForm.email) }}
+                        {{ form_row(registrationForm.plainPassword) }}
+                        {{ form_row(registrationForm.agreeTerms) }}
+
+                        <button type="submit" class="btn btn-success w-100">Registrar-me</button>
+                    {{ form_end(registrationForm) }}
+
+                    <p class="text-center mt-3 mb-0">
+                        Ja tens compte?
+                        <a href="{{ path('app_login') }}">Inicia sessió</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

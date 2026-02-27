@@ -1,0 +1,36 @@
+﻿{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.title }} - SymfoPop{% endblock %}
+
+{% block body %}
+    <div class="row g-4">
+        <div class="col-12 col-lg-7">
+            <img
+                src="{{ product.image ?: 'https://picsum.photos/seed/product-' ~ product.id ~ '/1200/800' }}"
+                alt="{{ product.title }}"
+                class="img-fluid rounded shadow-sm w-100"
+                style="max-height: 500px; object-fit: cover;"
+            >
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <h1 class="h3 mb-3">{{ product.title }}</h1>
+            <p class="text-muted mb-3">Publicat per <strong>{{ product.owner.name }}</strong> · {{ product.createdAt|date('d/m/Y H:i') }}</p>
+            <p class="h4 text-primary mb-4">{{ product.price|number_format(2, ',', '.') }} €</p>
+
+            <div class="bg-white border rounded p-3 mb-4">
+                <h2 class="h6">Descripció</h2>
+                <p class="mb-0">{{ product.description }}</p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ path('app_product_index') }}" class="btn btn-outline-secondary">Tornar al llistat</a>
+
+                {% if app.user and app.user == product.owner %}
+                    <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-primary">Editar</a>
+                    {{ include('product/_delete_form.html.twig', { product: product }) }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
